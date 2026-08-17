@@ -52,5 +52,23 @@
     "eventId": 1,
     "userId": 846,
     "registeredAt": "2026-08-17T12:22:44.059Z"
+  },
+  {
+    "id": 1786970025236,
+    "eventId": 1,
+    "userId": 282,
+    "registeredAt": "2026-08-17T12:33:45.236Z"
+  },
+  {
+    "id": 1786970127904,
+    "eventId": 1,
+    "userId": 282,
+    "registeredAt": "2026-08-17T12:35:27.904Z"
+  },
+  {
+    "id": 1786970166559,
+    "eventId": 1,
+    "userId": 478,
+    "registeredAt": "2026-08-17T12:36:06.559Z"
   }
 ]

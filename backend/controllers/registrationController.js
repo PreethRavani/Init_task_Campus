@@ -2,7 +2,10 @@ const { readData, writeData } = require('../utils/fileStorage');
 
 exports.registerForEvent = async (req, res) => {
     const eventId = parseInt(req.params.id);
-    const { userId } = req.body; 
+    const { userId, name, email } = req.body;
+    if (!userId || !name || name.trim() === '' || !email || email.trim() === '') {
+        return res.status(400).json({ error: "Missing required registration data" });
+    }
     
     const events = readData('events.json');
     const eventIndex = events.findIndex(e => e.id === eventId);
