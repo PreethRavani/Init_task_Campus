@@ -153,7 +153,7 @@ function EventDetails() {
       
       <button 
         className="btn" 
-        style={{marginTop: '2rem', background: 'transparent', border: '1px solid var(--card-border)', color: 'white'}}
+        style={{marginTop: '2rem', background: 'transparent', border: '1px solid var(--card-border)', color: 'black'}}
         onClick={() => navigate(-1)}
       >
         ← Back to Events
