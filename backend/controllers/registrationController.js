@@ -24,7 +24,9 @@ exports.registerForEvent = async (req, res) => {
     await new Promise(resolve => setTimeout(resolve, 500));
 
     const registrations = readData('registrations.json');
-
+    if (registrations.some(r => r.eventId === eventId && (r.userId === parseInt(userId) || r.email === email.trim()))) {
+        return res.status(400).json({ error: "Already registered" });
+    }
     const newRegistration = {
         id: Date.now(),
         eventId: eventId,
