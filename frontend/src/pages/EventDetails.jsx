@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { fetchEventById, registerForEvent } from '../services/api';
+import { fetchEventById, registerForEvent, fetchEventRegistrations, cancelRegistration} from '../services/api';
 
 function EventDetails() {
   const { id } = useParams();
@@ -10,6 +10,7 @@ function EventDetails() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
 
   // Form state
   const [formData, setFormData] = useState({
@@ -19,17 +20,28 @@ function EventDetails() {
   });
 
   useEffect(() => {
-    const loadEvent = async () => {
+    let storedUserId = localStorage.getItem('campus_user_id');
+    if (!storedUserId) {
+      storedUserId = Math.floor(Math.random() * 1000) + 10;
+      localStorage.setItem('campus_user_id', storedUserId);
+    }
+    setFormData(prev => ({ ...prev, userId: storedUserId }));
+
+    const loadData = async () => {
       try {
-        const data = await fetchEventById(id);
-        setEvent(data);
+        const eventData = await fetchEventById(id);
+        setEvent(eventData);
+        
+        const regs = await fetchEventRegistrations(id);
+        const userIsReg = regs.some(r => r.userId === parseInt(storedUserId));
+        setIsRegistered(userIsReg);
       } catch (err) {
         setError('Event not found or failed to load.');
       } finally {
         setLoading(false);
       }
     };
-    loadEvent();
+    loadData();
   }, [id]);
 
   const handleSubmit = async (e) => {
@@ -50,6 +62,17 @@ function EventDetails() {
       setError('An error occurred during registration.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleCancel = async () => {
+    try {
+      await cancelRegistration(id, formData.userId);
+      setIsRegistered(false);
+      setSuccess('Registration cancelled successfully.');
+      setEvent(prev => ({ ...prev, registered: prev.registered - 1 }));
+    } catch (err) {
+      setError('Failed to cancel registration.');
     }
   };
 
@@ -86,7 +109,14 @@ function EventDetails() {
         <h2>Registration Form</h2>
         {error && <div className="alert alert-error">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
-        
+        {isRegistered ? (
+          <div className="registration-status">
+            <p className="success-text">You are successfully registered for this event!</p>
+            <button onClick={handleCancel} className="btn-primary" style={{backgroundColor: '#e74c3c'}}>
+              Cancel Registration
+            </button>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Full Name</label>
@@ -118,6 +148,7 @@ function EventDetails() {
             {isSubmitting ? 'Processing...' : 'Register Now'}
           </button>
         </form>
+        )}
       </div>
       
       <button 

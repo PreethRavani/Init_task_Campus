@@ -46,3 +46,12 @@ export const deleteEvent = async (id) => {
     });
     return res.json();
 };
+export const cancelRegistration = async (eventId, userId) => {
+    const res = await fetch(`${API_URL}/events/${eventId}/register/${userId}`, {
+        method: 'DELETE',
+        headers: {
+            'x-user-id': userId.toString()
+        }
+    });
+    return res.json();
+};
