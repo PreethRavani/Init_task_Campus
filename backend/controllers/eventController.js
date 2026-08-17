@@ -38,5 +38,8 @@ exports.deleteEvent = async (req, res) => {
     events = events.filter(e => e.id !== eventId);
     
     await writeData('events.json', events, res);
+    let registrations = readData('registrations.json');
+    registrations = registrations.filter(r => r.eventId !== eventId);
+    writeData('registrations.json', registrations);
     res.json({ success: true });
 };
