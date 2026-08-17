@@ -101,16 +101,21 @@ function AdminDashboard() {
               <tr>
                 <th>Registration ID</th>
                 <th>User ID</th>
+                <th>Name</th>             
+                <th>Email</th>             
                 <th>Registration Time</th>
               </tr>
             </thead>
             <tbody>
               {registrations.length > 0 ? registrations.map(reg => (
-                <tr key={reg.id}>
-                  <td>{reg.id}</td>
-                  <td>{reg.userId}</td>
-                  <td>{new Date(reg.registeredAt).toLocaleString()}</td>
-                </tr>
+              <tr key={reg.id}>
+              <td>{reg.id}</td>
+              <td>{reg.eventId}</td>
+              <td>{reg.userId}</td>
+              <td>{reg.name}</td>    
+              <td>{reg.email}</td>  
+              <td>{new Date(reg.registeredAt).toLocaleString()}</td>
+              </tr>
               )) : (
                 <tr>
                   <td colSpan="3">No registrations found or data format error.</td>

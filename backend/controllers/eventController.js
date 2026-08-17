@@ -16,7 +16,7 @@ exports.getEventRegistrations = (req, res) => {
     const eventId = parseInt(req.params.id);
     const registrations = readData('registrations.json').filter(r => r.eventId === eventId);
     
-    res.json({ data: registrations });
+    res.json(registrations);
 };
 
 exports.createEvent = async (req, res) => {
